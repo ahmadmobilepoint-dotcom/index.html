@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>For My Special Abhilasha ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body{
+    margin:0;
+    padding:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-family:'Segoe UI',sans-serif;
+    background: linear-gradient(135deg,#ff758c,#ff7eb3,#ffb199);
+    overflow:hidden;
+}
+
+.card{
+    background:white;
+    width:360px;
+    padding:30px;
+    border-radius:20px;
+    text-align:center;
+    box-shadow:0 15px 35px rgba(0,0,0,0.3);
+    position:relative;
+}
+
+h2{
+    color:#ff2e63;
+}
+
+button{
+    margin:8px;
+    padding:10px 20px;
+    border:none;
+    border-radius:25px;
+    background:#ff2e63;
+    color:white;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:scale(1.1);
+}
+
+#noBtn{
+    position:absolute;
+}
+
+.heart{
+    position:absolute;
+    color:red;
+    animation:fall 6s linear infinite;
+    font-size:15px;
+}
+
+@keyframes fall{
+    0%{top:-10%;opacity:1;}
+    100%{top:110%;opacity:0;}
+}
+
+.typewriter{
+    display:inline-block;
+    border-right:2px solid #ff2e63;
+    white-space:pre-wrap;
+    overflow-wrap: break-word;
+}
+</style>
+</head>
+
+<body>
+
+
+
+<div class="card" id="card">
+    <h2>Hey Abhilasha 💕</h2>
+    <p id="question">Ready for some honest questions? 😌</p>
+    <div id="buttons">
+        <button onclick="answer(true)">Yes 💖</button>
+        <button onclick="answer(false)">No 🙈</button>
+    </div>
+</div>
+
+<script>
+let step = 0;
+
+let questions = [
+"Kya kabhi mera naam dekh ke smile aayi hai? 😊",
+"Agar main tumhe coffee pe le jaun, aaogi? ☕",
+"Kya tum destiny pe believe karti ho? ✨",
+"Kya tumhe surprises pasand hain? 🎁",
+"Last Question... Kya tum mujhe thoda sa pasand karti ho? 😌💘"
+];
+
+function answer(choice){
+    let card = document.getElementById("card");
+    if(step < questions.length - 1){
+        step++;
+        document.getElementById("question").innerHTML = questions[step];
+    }
+    else{
+        // Final Love Question Logic
+        if(choice == true){
+            showFinalMessage();
+        }
+        else{
+            moveNoButton();
+        }
+    }
+}
+
+function moveNoButton(){
+    let noBtn = document.querySelectorAll("button")[1];
+    noBtn.style.position = "absolute";
+    noBtn.style.top = Math.random()*250+"px";
+    noBtn.style.left = Math.random()*250+"px";
+}
+
+function showFinalMessage(){
+    let card = document.getElementById("card");
+    card.innerHTML = "<h2>For Abhilasha ❤️</h2><p id='finalMessage' class='typewriter'></p>";
+    let message = 
+"Abhilasha... 🌸\n\n"+
+"Jab maine tumhe Metro Walk me dekha, tumhari aankhein, tumhari smile, tumhara outfit... sab kuch perfect lag raha tha 😍✨\n"+
+"Jab tum bindi lagati ho, wo choti si cheez tumhe aur zyada complete aur beautiful bana deti hai ❤️\n"+
+"Metro Walk me tumhe awaaz lagana aur phir thoda shy hokar waha se chala jana... wo moment kabhi nahi bhoolunga 😌\n\n"+
+"Phir Inderlok Metro Station pe tumse milna... humne jhule jhule, baatein ki, aur wo choti choti cheezein mere liye priceless memories ban gayi 💕\n"+
+"Tumhari har aadat, tumhari baatein, tumhara style... sab kuch dil ko touch karta hai 💖\n"+
+"Main perfect nahi hoon, par meri feelings tumhare liye bilkul genuine hai ❤️\n\n"+
+"Agar zindagi ek kahani hai, to tum uska sabse khoobsurat chapter ho 📖💞\n"+
+"Tum meri life ka wo ehsaas ho jo kabhi fade nahi hoga... tum hamesha special rahogi 💕\n\n"+
+"– Hamesha tumhara, Himanshu ❤️";
+
+    let i = 0;
+    let speed = 30; // typing speed in ms
+
+    function typeWriter(){
+        if(i < message.length){
+            document.getElementById("finalMessage").innerHTML += message.charAt(i);
+            i++;
+            setTimeout(typeWriter, speed);
+        }
+    }
+    typeWriter();
+}
+
+// Falling hearts
+setInterval(function(){
+    let heart = document.createElement("div");
+    heart.className="heart";
+    heart.innerHTML="❤️";
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.fontSize=(Math.random()*20+10)+"px";
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),6000);
+},300);
+
+</script>
+
+</body>
+</html>
